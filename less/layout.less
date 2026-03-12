@@ -1,0 +1,437 @@
+body {
+    font-family: 'Trebuchet MS', 'Lucida Sans Unicode', 'Lucida Grande', 'Lucida Sans', Arial, sans-serif;
+    background: @content-bg;
+    .centered-container();
+}
+
+header {
+    background: @header-color;
+    color: white;
+    text-align: center;
+    padding: 40px;
+    font-size: 40px;
+    font-weight: 40px;
+}
+
+nav {
+    background: @nav-color;
+    position: relative;
+    text-align: center;
+    padding: 15px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    ul {
+        display: flex;
+        gap: 3rem;
+        list-style: none;
+        padding: 0;
+        margin: 0;
+    }
+    a {
+        color: white;
+        text-decoration: none;
+        font-weight: bold;
+    }
+    #hamburger {
+        display: none;
+        font-size: 2rem;
+        color: white;
+        cursor: pointer;
+        position: absolute;
+        right: 2%;
+        top: 50%;
+        transform: translateY(-50%);
+    }
+}
+
+.headingSect {
+    background: @headingSect-color;
+    color: white;
+    text-align: center;
+    padding: 15px;
+    button {
+        margin: 10px 8px;
+    }
+}
+
+.mainContent {
+    min-height: 500px;
+    color: @nav-color;
+    .section-padding();
+}
+
+button {
+    transition: transform 0.1s ease, background 0.2s ease;
+}
+
+button:active {
+    transform: scale(0.95);
+}
+
+footer {
+    background: @header-color;
+    color: white;
+    text-align: center;
+    padding: 15px;
+}
+
+.landingContent {
+    text-align: center;
+    font-size: 1.2rem;
+}
+
+.cardContainer {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 100px;
+    padding: 30px;
+}
+
+.flipCard {
+    border-radius: 20px;
+    width: 250px;
+    height: 200px;
+    perspective: 1000px;
+    cursor: pointer;
+    .flex-center();
+    color: white;
+    font-weight: bold;
+    .flipInner {
+        position: relative;
+        width: 100%;
+        height: 100%;
+        transition: transform 0.6s ease;
+        transform-style: preserve-3d;
+    }
+    .flipFront,
+    .flipBack {
+        position: absolute;
+        width: 100%;
+        height: 100%;
+        -webkit-backface-visibility: hidden;
+        backface-visibility: hidden;
+    }
+    .flipFront {
+        background: @nav-color;
+        border-radius: 20px;
+        overflow: hidden;
+        display: flex;
+        flex-direction: column;
+        .cardImage {
+            height: 70%;
+            overflow: hidden;
+            img {
+                object-fit: cover;
+            }
+        }
+        .cardInfo {
+            height: 30%;
+            text-align: center;
+            padding: 8px;
+        }
+    }
+    .flipBack {
+        background: white;
+        color: @nav-color;
+        border: 3px solid @nav-color;
+        transform: rotateY(180deg);
+        padding: 10px;
+        overflow: hidden;
+        border-radius: 20px;
+        ol {
+            height: calc(100% - 20px);
+            overflow-y: auto;
+        }
+        li {
+            padding: 6px 0;
+            border-bottom: 2px solid #ddd;
+        }
+        li:last-child {
+            border-bottom: none;
+        }
+    }
+}
+
+.flipCard:hover {
+    .flipInner {
+        transform: rotateY(180deg);
+    }
+}
+
+.mealCheckbox:checked + .flipCard {
+    .flipFront {
+        background: @checked-color;
+        border-radius: 20px;
+    }
+    .flipBack {
+        color: @checked-color;
+        border: 3px solid @checked-color;
+    }
+}
+
+#mealSubmit {
+    display: block;
+    margin: 30px auto;
+}
+
+#pantryForm {
+    max-width: 500px;
+    margin: auto;
+}
+
+.groceryTable {
+    width: 60%;
+    margin: 40px auto;
+    border-collapse: collapse;
+    text-align: left;
+    th, td {
+        padding: 10px;
+    }
+    th {
+        background: @nav-color;
+        color: white;
+    }
+    tr:nth-child(even) {
+        background: #ffdede;
+    }
+    input {
+        width: 80px;
+        padding: 6px;
+        border-radius: 6px;
+        border: 2px solid #ddd;
+        transition: all 0.2s ease;
+    }
+    input:focus {
+        outline: none;
+        border-color: @checked-color;
+        background-color: #eef3ff;
+        box-shadow: 0 0 6px rgba(74,108,240,0.35);
+    }
+}
+
+#pantrySubmit {
+    display: block;
+    margin: 20px auto;
+    padding: 10px 25px;
+    background: @nav-color;
+    border: none;
+    border-radius: 8px;
+    color: white;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.groceryLayout {
+    display: grid;
+    grid-template-columns: 1fr 2fr;
+    gap: 30px;
+}
+
+.mealSummary {
+    border: 2px dashed @nav-color;
+    border-radius: 15px;
+    .section-padding();
+}
+
+.groceryResults {
+    border: 2px dashed @nav-color;
+    border-radius: 15px;
+    .section-padding();
+}
+
+#generateBtn {
+    display: block;
+    margin-bottom: 20px;
+    padding: 10px;
+    background: @nav-color;
+    color: white;
+    font-weight: bold;
+    border: none;
+    border-radius: 8px;
+    width: 100%;
+}
+
+#generateBtn::after {
+    content: " →";
+    font-size: 16px;
+    margin-left: 6px;
+}
+
+.btnPrimary {
+    background: @nav-color;
+    color: white;
+    border: none;
+    padding: 10px 18px;
+    border-radius: 8px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.btnPrimary:hover {
+    background: #e17728;
+}
+
+.btnSecondary {
+    background: @checked-color;
+    color: white;
+    border: none;
+    padding: 10px 18px;
+    border-radius: 8px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.createRecipe {
+    display: none;
+    background: @headingSect-color;
+    color: white;
+    padding: 25px;
+    margin: auto;
+    input {
+        display: block;
+        width: 100%;
+        padding: 8px;
+        margin-bottom: 12px;
+        border-radius: 6px;
+        border: none;
+    }
+    button {
+        margin-top: 15px;
+    }
+    h5 {
+        font-size: 20px;
+        text-align: center;
+    }
+}
+
+.recipeSummaryCard {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    background: #fff;
+    border-radius: 10px;
+    padding: 12px;
+    margin-bottom: 12px;
+    border: 2px solid @nav-color;
+    img {
+        width: 80px;
+        height: 80px;
+        object-fit: cover;
+        border-radius: 8px;
+    }
+}
+
+.recipeInfo {
+    h4 {
+        margin: 0;
+    }
+    p {
+        margin: 4px 0 0;
+    }
+}
+
+.groceryList {
+    text-align: center;
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+    border-radius: 12px;
+    overflow: hidden;
+    td, 
+    th {
+        padding: 12px 16px;
+    }
+    th {
+        background: @nav-color;
+        color: white;
+    }
+    td {
+        width: 45%;
+    }
+    tbody tr:nth-child(even) {
+        background: #fff4ec;
+    }
+    tbody tr:nth-child(odd) {
+        background: #ffe3d2;
+    }
+    tbody tr:first-child {
+        font-weight: bold;
+    }
+}
+
+.itemCheck {
+    appearance: none;
+    cursor: pointer;
+}
+
+.itemCheck:checked + span {
+    text-decoration: line-through;
+    color: #888;
+}
+
+.ingredientCell {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.ingredientCell::before {
+    content: "\f07a";
+    font-family: "Font Awesome 6 Free";
+    font-weight: 900;
+    margin-right: 8px;
+}
+
+@media screen and (max-width: 731px) {
+    nav {
+        position: relative;
+        ul {
+            flex-direction: column;
+            background: @nav-color;
+            position: absolute;
+            top: 100%;
+            right: 0;
+            width: 220px;
+            display: none;
+            padding: 1rem;
+            border-radius: 0 0 6px 6px;
+            z-index: 1000;
+        }
+        ul.show {
+            display: flex;
+        }
+        #hamburger {
+            display: block;
+        }
+    }
+}
+
+@media screen and (max-width: 650px) {
+    .groceryLayout {
+        grid-template-columns: 1fr;
+    }
+    .leftSect,
+    .rightSect {
+        min-width: 0;
+    }
+    .groceryList {
+        width: 100%;
+        table-layout: fixed;
+        word-wrap: break-word;
+        td {
+            word-break: break-word;
+        }
+    }
+    .recipeSummaryCard {
+        flex-direction: column;
+        text-align: center;
+        word-wrap: break-word;
+        img {
+            max-width: 100%;
+            height: auto;
+        }
+    }
+}
